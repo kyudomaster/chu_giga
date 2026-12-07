@@ -1,10 +1,5 @@
-// SPDX-FileCopyrightText: 2023 Carter Nelson for Adafruit Industries
-//
-// SPDX-License-Identifier: MIT
 // --------------------------------------
 // i2c_scanner
-//
-// Modified from https://playground.arduino.cc/Main/I2cScanner/
 // --------------------------------------
 
 #include <Wire.h>
@@ -17,6 +12,7 @@ void setup() {
   WIRE.setSCL(17);
   WIRE.begin();
 
+  pinMode(LED_BUILTIN, OUTPUT);
 
   Serial.begin(115200);
   while (!Serial)
@@ -62,6 +58,10 @@ void loop() {
     Serial.println("No I2C devices found\n");
   else
     Serial.println("done\n");
-
-  delay(500);           // wait 5 seconds for next scan
+  
+  // wait 0.5 seconds for next scan and blink LED
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(250);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(250);      
 }
