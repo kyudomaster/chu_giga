@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.0-rc1.1-4-gef7340bffd*%
-%TF.CreationDate,2026-03-04T22:26:47+01:00*%
+%TF.CreationDate,2026-11-10T15:04:26+01:00*%
 %TF.ProjectId,chu_controller,6368755f-636f-46e7-9472-6f6c6c65722e,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.0-rc1.1-4-gef7340bffd) date 2026-03-04 22:26:47*
+G04 Created by KiCad (PCBNEW 10.0.0-rc1.1-4-gef7340bffd) date 2026-11-10 15:04:26*
 %MOMM*%
 %LPD*%
 G01*
@@ -83,11 +83,7 @@ X125810000Y-76370000D03*
 %TD*%
 D12*
 %TO.C,C2*%
-X121500000Y-86000000D03*
-X121500000Y-83925000D03*
-%TD*%
-%TO.C,C1*%
-X121500000Y-79000000D03*
-X121500000Y-76925000D03*
+X121500000Y-86614000D03*
+X121500000Y-84539000D03*
 %TD*%
 M02*

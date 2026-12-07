@@ -1,0 +1,78 @@
+(footprint "Capacitive_Touchpad_405x285"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "bbb108f2-23c7-46d4-b2e0-47a7e4a0299d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(property "Value" "Capacitive Touchpad"
+		(at 0 -0.984 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "2d81debc-38d6-4045-a01b-b56187ed3a1c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6e428072-f131-4dbb-818a-f56f513ae1c6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f24469d2-95f3-41e6-b951-21afa14fe858")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "KEY"
+		(at 0 1.016 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "e399c631-5f50-4636-82ef-b1e80511fb19")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at 0 0)
+		(size 28.5 40.5)
+		(layers "F.Cu")
+		(roundrect_rratio 0.03)
+		(uuid "f4522bb2-ffb7-4325-abf0-9aad15cb0cea")
+	)
+	(embedded_fonts no)
+)

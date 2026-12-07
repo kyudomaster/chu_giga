@@ -5394,7 +5394,7 @@
 			)
 		)
 	)
-	(global_label "LED_Data"
+	(global_label "LED"
 		(shape input)
 		(at 109.22 58.42 180)
 		(fields_autoplaced yes)
@@ -5406,7 +5406,7 @@
 		)
 		(uuid "5c786324-e1c7-4b01-b99d-c49546341f86")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 97.5264 58.42 0)
+			(at 102.7877 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5466,7 +5466,7 @@
 			)
 		)
 	)
-	(global_label "LED_Data"
+	(global_label "LED"
 		(shape input)
 		(at 124.46 35.56 0)
 		(fields_autoplaced yes)
@@ -5478,7 +5478,7 @@
 		)
 		(uuid "c23c6f40-f0ee-4b57-87ea-e237936f629d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 136.1536 35.56 0)
+			(at 130.8923 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
