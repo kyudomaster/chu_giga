@@ -31,11 +31,11 @@ HRESULT chuni_io_jvs_init() {
 }
 
 void chuni_io_jvs_poll(uint8_t* opbtn, uint8_t* beams) {
-    if (GetAsyncKeyState(VK_F1) < 0) {
+    if (hid.test()) {
         *opbtn |= 0b01; /* Test */
     }
 
-    if (GetAsyncKeyState(VK_F2) < 0) {
+    if (hid.service()) {
         *opbtn |= 0b10; /* Service */
     }
 
@@ -46,7 +46,7 @@ static bool pressed = false;
 static uint16_t coins = 0;
 
 void chuni_io_jvs_read_coin_counter(uint16_t* out) {
-    if (GetAsyncKeyState(VK_F3)) {
+    if (hid.coin()) {
         if (!pressed) {
             pressed = true;
             coins += 1;

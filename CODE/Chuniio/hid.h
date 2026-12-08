@@ -26,6 +26,10 @@ class chu_hid {
     uint32_t slider() const;
     uint8_t air() const;
 
+    bool test() const;
+    bool service() const;
+    bool coin() const;
+
     private:
     std::atomic_bool _initialized = false;
     HANDLE _file = INVALID_HANDLE_VALUE;

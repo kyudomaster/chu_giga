@@ -124,3 +124,15 @@ uint32_t chu_hid::slider() const {
 uint8_t chu_hid::air() const {
     return _report.load().air;
 }
+
+bool chu_hid::test() const {
+    return _report.load().buttons & 0b001;
+}
+
+bool chu_hid::service() const {
+    return _report.load().buttons & 0b010;
+}
+
+bool chu_hid::coin() const {
+    return _report.load().buttons & 0b100;
+}
