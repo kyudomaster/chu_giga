@@ -28,6 +28,10 @@ void chu_usb::setup() {
 
     _air.setup();
     _slider.setup();
+
+    pinMode(D13, INPUT_PULLUP);
+    pinMode(D14, INPUT_PULLUP);
+    pinMode(D15, INPUT_PULLUP);
 }
 
 bool chu_usb::ready() {
@@ -44,6 +48,10 @@ bool chu_usb::tick() {
 
 void chu_usb::_update_buttons() {
     // _report.buttons += 1;
+    _report.buttons = 
+          (digitalRead(D15) == LOW)
+        | (digitalRead(D14) == LOW) << 1
+        | (digitalRead(D13) == LOW) << 2;
 }
 
 bool chu_usb::_send_report() {
