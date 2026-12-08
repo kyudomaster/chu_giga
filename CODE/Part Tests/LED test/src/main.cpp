@@ -22,7 +22,7 @@ uint32_t Wheel(byte WheelPos) {
 
 void setup() {
   leds.begin();
-  leds.setBrightness(8);
+  leds.setBrightness(4);
   leds.clear();
   leds.show();
 }
