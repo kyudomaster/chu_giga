@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset=""utf-8">
+        <title>chu_giga weird web UI</title>
+        <style>
+            html {
+                font-family: sans-serif;
+            }
+
+            table, td {
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+
+            td {
+                padding: 5em 2em;
+            }
+
+            td.active {
+                background-color: #333;
+                color: #eee;
+            }
+        </style>
+    </head>
+    <body>
+        <button id="connect">Connect</button>
+        <h4>Raw</h4>
+        <code id="raw_output"></code>
+        <h4>Parsed</h4>
+        <p>Height: <span id="height"></span></p>
+        <table id="buttons">
+            <tr>
+                <td id="test">Test</td>
+                <td id="service">Service</td>
+                <td id="coin">Coin</td>
+            </tr>
+        </table>
+        <br>
+        <table id="slider">
+            <tr>
+                <td id="s30">30</td>
+                <td id="s28">28</td>
+                <td id="s26">26</td>
+                <td id="s24">24</td>
+                <td id="s22">22</td>
+                <td id="s20">20</td>
+                <td id="s18">18</td>
+                <td id="s16">16</td>
+                <td id="s14">14</td>
+                <td id="s12">12</td>
+                <td id="s10">10</td>
+                <td id="s8">8</td>
+                <td id="s6">6</td>
+                <td id="s4">4</td>
+                <td id="s2">2</td>
+                <td id="s0">0</td>
+            </tr>
+            <tr>
+                <td id="s31">31</td>
+                <td id="s29">29</td>
+                <td id="s27">27</td>
+                <td id="s25">25</td>
+                <td id="s23">23</td>
+                <td id="s21">21</td>
+                <td id="s19">19</td>
+                <td id="s17">17</td>
+                <td id="s15">15</td>
+                <td id="s13">13</td>
+                <td id="s11">11</td>
+                <td id="s9">9</td>
+                <td id="s7">7</td>
+                <td id="s5">5</td>
+                <td id="s3">3</td>
+                <td id="s1">1</td>
+            </tr>
+        </table>
+                <script>
+const filters = [
+    { // rpi
+        vendorId: 0x2E8A,
+        productId: 0x000F,
+    },
+    { // RedBoard
+        vendorId: 0x0f0d,
+        productId: 0x0092,
+    }
+];
+
+async function connect() {
+    const devices = await navigator.hid.requestDevice({ filters });
+
+    if (devices.length > 1) {
+        console.log(devices);
+        alert("Too many devices: " + devices.length);
+        return;
+    }
+
+    const dev = devices[0];
+
+    const raw_output = document.getElementById("raw_output");
+    const height = document.getElementById("height");
+
+    const test = document.getElementById("test");
+    const service = document.getElementById("service");
+    const coin = document.getElementById("coin");
+
+    const sliders = new Array(32).fill(0).map((_, i) => document.getElementById(`s${i}`));
+    
+    await dev.open();
+    dev.addEventListener("inputreport", e => {
+        const air = e.data.getUint8(0);
+        const slider = e.data.getUint32(1, true);
+        const buttons = e.data.getUint8(5);
+
+        raw_output.innerText = `${air.toString(16).padStart(2, "0")} ${slider.toString(16).padStart(8, "0")} ${buttons.toString(16).padStart(2, "0")}`;
+
+        height.innerText = air;
+
+        if (buttons & 0b001) {
+            test.classList.add("active");
+        } else {
+            test.classList.remove("active");
+        }
+
+        if (buttons & 0b010) {
+            service.classList.add("active");
+        } else {
+            service.classList.remove("active");
+        }
+
+        if (buttons & 0b100) {
+            coin.classList.add("active");
+        } else {
+            coin.classList.remove("active");
+        }
+
+        for (let i = 0; i < 32; ++i) {
+            if (slider & (1 << i)) {
+                sliders[i].classList.add("active");
+            } else {
+                sliders[i].classList.remove("active");
+            }
+        }
+    });
+
+    console.log("connected to", dev);
+
+}
+
+document.getElementById("connect").addEventListener("click", connect);
+        </script>
+    </body>
+</html>
