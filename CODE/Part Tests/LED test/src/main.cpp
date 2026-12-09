@@ -1,7 +1,7 @@
 #include <Adafruit_NeoPixel.h>
 
 #define DATA_PIN 2
-#define NUM_LEDS 1
+#define NUM_LEDS 33
 
 Adafruit_NeoPixel leds(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
 
@@ -20,9 +20,16 @@ uint32_t Wheel(byte WheelPos) {
     return leds.Color(WheelPos * 3, 255 - WheelPos * 3, 0);
 }
 
+void setAll(uint8_t r, uint8_t g, uint8_t b) {
+    for (uint16_t i = 0; i < NUM_LEDS; ++i) {
+        leds.setPixelColor(i, r, g, b);
+    }
+    leds.show();
+}
+
 void setup() {
   leds.begin();
-  leds.setBrightness(4);
+  leds.setBrightness(8);
   leds.clear();
   leds.show();
 }
@@ -34,20 +41,16 @@ void loop() {
   //       leds.show();
   //       delay(15);
   //   }
-    leds.setPixelColor(0, 255, 0, 0); // Red
-    leds.show();
+    setAll(255, 0, 0); // Red
     delay(1000);
 
-    leds.setPixelColor(0, 0, 255, 0); // Green
-    leds.show();
+    setAll(0, 255, 0); // Green
     delay(1000);
 
-    leds.setPixelColor(0, 0, 0, 255); // Blue
-    leds.show();
+    setAll(0, 0, 255); // Blue
     delay(1000);
 
-    leds.setPixelColor(0, 255, 255, 255); // White
-    leds.show();
+    setAll(255, 255, 255); // White
     delay(1000);
 
     leds.clear();
