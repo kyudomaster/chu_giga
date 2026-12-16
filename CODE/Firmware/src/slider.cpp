@@ -18,9 +18,9 @@ void chu_slider::setup() {
         
         if (_sensors[i].begin()) {
 #if USE_SERIAL
-            Serial.printf("[chu_slider] Started sensor %zu at %p\n", i, CAP_ADDR + 1);
+            Serial.printf("[chu_slider] Started sensor %zu at %p\n", i, CAP_ADDR + i);
         } else {
-            Serial.printf("[chu_slider] Failed to start sensor %zu at %p\n", i, CAP_ADDR + 1);
+            Serial.printf("[chu_slider] Failed to start sensor %zu at %p\n", i, CAP_ADDR + i);
 #endif
         }
     }
@@ -46,13 +46,13 @@ uint32_t chu_slider::tick() {
 
         for (size_t j = 0; j < (remaining > CAP_ZONES_PER_CHIP ? CAP_ZONES_PER_CHIP : remaining); j += 2) {
 #if USE_SERIAL
-            if (state & 1) {
-                Serial.printf("%zu is pressed\n", remaining - j);
-            }            
+            //if (state & 1) {
+            //    Serial.printf("%zu is pressed\n", remaining - j);
+            //}            
 
-            if (state & 0b10) {
-                Serial.printf("%zu is pressed\n", remaining - j - 1);
-            }
+            //if (state & 0b10) {
+            //    Serial.printf("%zu is pressed\n", remaining - j - 1);
+            //}
 #endif
             res |= ((state & 0b11) << (remaining - 2 - j));
             state >>= 2;

@@ -22,6 +22,7 @@ class chu_air {
 
     private:
     std::array<VL53L0X, TOF_TOTAL> _sensors;
+    std::array<uint16_t, TOF_TOTAL> _prev_val;
 
     VL53L0X& _select_sensor(uint8_t ch);
 };

@@ -91,11 +91,13 @@
     <ClCompile Include="chuniio.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="hid.cpp" />
+    <ClCompile Include="log.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="chuniio.h" />
     <ClInclude Include="defs.h" />
     <ClInclude Include="hid.h" />
+    <ClInclude Include="log.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

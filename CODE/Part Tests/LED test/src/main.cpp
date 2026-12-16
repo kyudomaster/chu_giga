@@ -3,7 +3,7 @@
 #define DATA_PIN 2
 #define NUM_LEDS 33
 
-Adafruit_NeoPixel leds(NUM_LEDS, DATA_PIN, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel leds(NUM_LEDS, DATA_PIN, NEO_GRB | NEO_KHZ800);
 
 uint32_t Wheel(byte WheelPos) {
     WheelPos = 255 - WheelPos;

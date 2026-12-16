@@ -5,15 +5,10 @@
 #include <cstdint>
 #include <atomic>
 #include <thread>
+#include <string>
+#include <mutex>
 
-#pragma pack(push, 1)
-struct report_data {
-    uint8_t id;
-    uint8_t air;
-    uint32_t slider;
-    uint8_t buttons;
-};
-#pragma pack(pop)
+#include "defs.h"
 
 class chu_hid {
     public:
@@ -22,6 +17,8 @@ class chu_hid {
     bool init();
 
     bool read_report(report_data& res);
+    bool send_leds(const slider_led_lo& lo);
+    bool send_leds(const slider_led_hi& hi);
 
     uint32_t slider() const;
     uint8_t air() const;
@@ -31,8 +28,13 @@ class chu_hid {
     bool coin() const;
 
     private:
+    bool _try_connect();
+
+    std::mutex _conn_mutex;
     std::atomic_bool _initialized = false;
+    std::atomic_bool _reconnect = false;
     HANDLE _file = INVALID_HANDLE_VALUE;
+    std::wstring _path;
 
     std::atomic_bool _stop_thread = false;
     std::thread _usb_thread;

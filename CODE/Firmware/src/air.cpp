@@ -16,8 +16,6 @@ void chu_air::setup() {
     for (size_t i = 0; i < _sensors.size(); ++i) {
         VL53L0X& sensor = _select_sensor(i);
 
-        sensor.setTimeout(500);
-
         if (sensor.init()) {
 #if USE_SERIAL
             Serial.printf("[chu_air] Started sensor %zu (%i on %p)\n", i, i % TOF_COUNT, TOF_ADDR + (i / TOF_COUNT));
@@ -28,17 +26,23 @@ void chu_air::setup() {
         }
 
         sensor.startContinuous();
+        //sensor.setMeasurementTimingBudget(20'000);
     }
 }
 
 uint8_t chu_air::tick() {
     uint8_t res = 0;
 
-    size_t count_in_range = 0;
     for (size_t i = 0; i < _sensors.size(); ++i) {
         VL53L0X& sensor = _select_sensor(i);
 
-        uint16_t dist = sensor.readRangeContinuousMillimeters();
+        // uint16_t dist = sensor.readRangeContinuousMillimeters();
+        if ((sensor.readReg(VL53L0X::RESULT_INTERRUPT_STATUS) & 0x07) != 0) {
+            _prev_val[i] = sensor.readReg16Bit(VL53L0X::RESULT_RANGE_STATUS + 10);
+            sensor.writeReg(VL53L0X::SYSTEM_INTERRUPT_CLEAR, 0x01);
+        }
+
+        uint16_t dist = _prev_val[i];
 
         if (dist > AIR_OFFSET && dist < (AIR_OFFSET + (AIR_STEP * 6) + (AIR_STEP * 3))) {
             uint8_t height = (dist - AIR_OFFSET + AIR_STEP - 1) / AIR_STEP;

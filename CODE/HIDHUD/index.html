@@ -21,6 +21,11 @@
                 background-color: #333;
                 color: #eee;
             }
+
+            #palette td {
+                cursor: pointer;
+                user-select: none;
+            }
         </style>
     </head>
     <body>
@@ -75,6 +80,50 @@
                 <td id="s1">1</td>
             </tr>
         </table>
+        <br>
+        <h4>Color</h4>
+        <p><input type="color" id="color"/></p>
+        <table id="palette">
+            <tr>
+                <td id="c0">1</td>
+                <td id="c1">2</td>
+                <td id="c2">3</td>
+                <td id="c3">4</td>
+                <td id="c4">5</td>
+                <td id="c5">6</td>
+                <td id="c6">7</td>
+                <td id="c7">8</td>
+            </tr>
+            <tr>
+                <td id="c8">9</td>
+                <td id="c9">10</td>
+                <td id="c10">11</td>
+                <td id="c11">12</td>
+                <td id="c12">13</td>
+                <td id="c13">14</td>
+                <td id="c14">15</td>
+                <td id="c15">16</td>
+            </tr>
+            <tr>
+                <td id="c16">17</td>
+                <td id="c17">18</td>
+                <td id="c18">19</td>
+                <td id="c19">20</td>
+                <td id="c20">21</td>
+                <td id="c21">22</td>
+                <td id="c22">23</td>
+                <td id="c23">24</td>
+            </tr>
+            <tr>
+                <td id="c24">25</td>
+                <td id="c25">26</td>
+                <td id="c26">27</td>
+                <td id="c27">28</td>
+                <td id="c28">29</td>
+                <td id="c29">30</td>
+                <td id="c30">31</td>
+            </tr>
+        </table>
                 <script>
 const filters = [
     { // rpi
@@ -86,6 +135,20 @@ const filters = [
         productId: 0x0092,
     }
 ];
+
+const parseHexArray = text => {
+  // Remove non-hex characters.
+  text = text.replace(/[^0-9a-fA-F]/g, '');
+  if (text.length % 2)
+    return null;
+
+  // Parse each character pair as a hex byte value.
+  let u8 = new Uint8Array(text.length / 2);
+  for (let i = 0; i < text.length; i += 2)
+    u8[i / 2] = parseInt(text.substr(i, 2), 16);
+
+  return new DataView(u8.buffer);
+};
 
 async function connect() {
     const devices = await navigator.hid.requestDevice({ filters });
@@ -143,6 +206,40 @@ async function connect() {
             }
         }
     });
+
+    const col = document.getElementById("color");
+
+    document.querySelectorAll("#palette td").forEach(e => {
+        e.addEventListener("click", ce => {
+            ce.preventDefault();
+
+            e.style = `background-color: ${col.value};`;
+            e.dataset.color = col.value.slice(1);
+
+            set_colors();
+        });
+    });
+
+    const colors = new Array(31).fill(0).map((_, i) => document.getElementById(`c${i}`));
+
+    colors.forEach(e => e.dataset.color = "ffffff");
+    set_colors();
+
+    async function set_colors() {
+        const actual_colors = colors.flatMap(e => {
+            return [
+               parseInt(e.dataset.color.substring(0, 2), 16),
+               parseInt(e.dataset.color.substring(2, 4), 16),
+               parseInt(e.dataset.color.substring(4, 6), 16),
+            ];
+        });
+        
+        const lo = actual_colors.slice(0, 48);
+        const hi = actual_colors.slice(48, 93);
+
+        await dev.sendReport(2, new Uint8Array(lo));
+        await dev.sendReport(3, new Uint8Array(hi));
+    }
 
     console.log("connected to", dev);
 
